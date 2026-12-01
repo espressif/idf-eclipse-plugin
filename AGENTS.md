@@ -160,7 +160,7 @@ These checks run automatically on PRs and MUST pass:
 
 | Check | What it verifies |
 |-------|------------------|
-| `ci.yml` (macOS, GitHub-hosted) | Maven/Tycho build, p2 repo and product packaging (tests are skipped) |
+| `ci.yml` (Linux + macOS) and `ci_windows.yml` (Windows) | Maven/Tycho build on GitHub-hosted runners, p2 repo and product packaging (tests are skipped) |
 | `pre-commit.yml` | Conventional commit message format on every commit; codespell on `*.py`, `*.c`, `*.h`, `*.md`, `*.rst`, `*.yml` |
 | `docs_build.yml` | Documentation builds without errors |
 
