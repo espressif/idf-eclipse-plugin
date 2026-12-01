@@ -160,11 +160,11 @@ These checks run automatically on PRs and MUST pass:
 
 | Check | What it verifies |
 |-------|------------------|
-| `ci.yml` (Linux + macOS) | Full Maven/Tycho build, unit + UI tests, p2 repo and product packaging |
+| `ci.yml` (macOS, GitHub-hosted) | Maven/Tycho build, p2 repo and product packaging (tests are skipped) |
 | `pre-commit.yml` | Conventional commit message format on every commit; codespell on `*.py`, `*.c`, `*.h`, `*.md`, `*.rst`, `*.yml` |
 | `docs_build.yml` | Documentation builds without errors |
 
-The main CI builds with **JDK 25** and **Maven 3.9.6**, with **ESP-IDF v5.4** on the runner.
+All workflows use GitHub-hosted runners. The main CI builds with **JDK 25** and **Maven 3.9.6**.
 
 ## Quality
 
