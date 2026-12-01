@@ -11,6 +11,7 @@ This document provides AI coding agents with the rules and context needed to wor
   ```
 
 - **Prerequisites:** Java 17+, Maven 3.9+.
+- **Single-platform products:** Add `-Dide.platform=linux`, `-Dide.platform=win32`, or `-Dide.platform=macosx` to build the Espressif-IDE products for one OS only. Without this property, the build makes the products for all platforms.
 - **Layout:** Plugin source under `bundles/`, tests under `tests/`, release engineering under `releng/`, user documentation under `docs/`.
 
 ### Repository structure
@@ -160,11 +161,11 @@ These checks run automatically on PRs and MUST pass:
 
 | Check | What it verifies |
 |-------|------------------|
-| `ci.yml` (Linux + macOS) | Full Maven/Tycho build, unit + UI tests, p2 repo and product packaging |
+| `ci.yml` (Linux, Windows, macOS) | Maven/Tycho build on GitHub-hosted runners, p2 repo and product packaging for the runner OS (tests are skipped) |
 | `pre-commit.yml` | Conventional commit message format on every commit; codespell on `*.py`, `*.c`, `*.h`, `*.md`, `*.rst`, `*.yml` |
 | `docs_build.yml` | Documentation builds without errors |
 
-The main CI builds with **JDK 25** and **Maven 3.9.6**, with **ESP-IDF v5.4** on the runner.
+All workflows use GitHub-hosted runners. The main CI builds with **JDK 25** and **Maven 3.9.6**.
 
 ## Quality
 
